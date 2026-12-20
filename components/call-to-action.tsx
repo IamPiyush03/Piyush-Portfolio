@@ -1,56 +1,59 @@
-import { Button } from "@/components/ui/button"
-import { Mail, Download } from "lucide-react"
 import Link from "next/link"
+import { Mail, Download, MapPin, Phone } from "lucide-react"
+import { PROFILE } from "@/lib/portfolio-data"
 
 export default function CallToAction() {
   return (
-    <section className="py-20 px-4 bg-vibrant-orange">
+    <section className="py-16 md:py-20 px-4 bg-vibrant-orange border-t-4 border-border">
       <div className="max-w-4xl mx-auto text-center">
-        <h2 className="font-pixel text-3xl text-white mb-6">READY TO BUILD SOMETHING AMAZING?</h2>
+        <h2 className="font-pixel text-xl sm:text-2xl md:text-3xl text-white mb-5 leading-snug">
+          READY TO BUILD SOMETHING AMAZING?
+        </h2>
 
-        <p className="font-mono text-lg text-white/90 mb-8 max-w-2xl mx-auto">
-          I'm currently open to new opportunities and exciting projects. Let's discuss how we can bring your ideas to
-          life with modern web technologies.
+        <p className="font-mono text-base sm:text-lg text-white/95 mb-8 max-w-2xl mx-auto leading-relaxed">
+          I&apos;m currently open to full-time SDE / Full-Stack roles and impactful engineering projects. Let&apos;s turn your ideas into fast, scalable products.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-          <Link href="/contact">
-            <Button
-              size="lg"
-              className="bg-white text-vibrant-orange hover:bg-gray-100 font-pixel border-2 border-white"
-            >
-              <Mail size={18} className="mr-2" />
-              Get In Touch
-            </Button>
+          <Link
+            href="/contact"
+            className="pixel-button bg-white text-[#1e3a0f] hover:bg-cream gap-2 px-6 py-3"
+          >
+            <Mail size={16} />
+            <span>Get In Touch</span>
           </Link>
 
-          <a href="https://drive.google.com/file/d/1GZo8D8X6jUnSoqyOCdsIs0L6XGmbI1LF/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
-            <Button
-              variant="outline"
-              size="lg"
-              className="border-2 border-white text-white hover:bg-white hover:text-vibrant-orange font-pixel bg-transparent"
-            >
-              <Download size={18} className="mr-2" />
-              Download Resume
-            </Button>
+          <a
+            href={PROFILE.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pixel-button bg-[#1e3a0f] text-white hover:bg-[#2a5016] gap-2 px-6 py-3"
+          >
+            <Download size={16} />
+            <span>Download Resume</span>
           </a>
         </div>
 
-        {/* Contact Info */}
-        <div className="mt-12 pt-8 border-t border-white/20">
-          <div className="flex flex-col sm:flex-row gap-6 justify-center items-center font-mono text-white/80">
-            <div className="flex items-center gap-2">
-              <span>📧</span>
-              <span>piyushdhondge3@gmail.com</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span>📱</span>
-              <span>+91-8830164826</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span>📍</span>
+        <div className="mt-10 pt-8 border-t-2 border-white/25">
+          <div className="flex flex-wrap gap-6 justify-center items-center font-mono text-sm text-white/95">
+            <a
+              href={`mailto:${PROFILE.email}`}
+              className="flex items-center gap-2 hover:underline"
+            >
+              <Mail size={15} />
+              <span>{PROFILE.email}</span>
+            </a>
+            <a
+              href={`tel:${PROFILE.phone}`}
+              className="flex items-center gap-2 hover:underline"
+            >
+              <Phone size={15} />
+              <span>{PROFILE.phone}</span>
+            </a>
+            <span className="flex items-center gap-2">
+              <MapPin size={15} />
               <span>Pune, India</span>
-            </div>
+            </span>
           </div>
         </div>
       </div>

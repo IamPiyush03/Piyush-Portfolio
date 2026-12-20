@@ -1,163 +1,109 @@
-import Navigation from "@/components/navigation"
-import { Footer } from "@/components/footer" // Added Footer import
-import { Award, Calendar } from "lucide-react"
-
-const education = [
-  {
-    degree: "Bachelor of Engineering - Computer Engineering",
-    institution: "Sinhgad College of Engineering, Pune",
-    duration: "Dec 2021 - Jul 2025",
-    grade: "CGPA: 8.6/10",
-    icon: "🎓",
-  },
-  {
-    degree: "Higher Secondary Certificate (HSC)",
-    institution: "Namo Rims Jr. College, Pune",
-    duration: "Jan 2019 - Jan 2021",
-    grade: "Percentage: 88.67%",
-    icon: "📚",
-  },
-]
-
-const certifications = [
-  {
-    name: "Frontend Developer (React) Certificate",
-    issuer: "HackerRank",
-    date: "November 2024",
-    type: "Professional Certification",
-  },
-  {
-    name: "Generative AI Arcade Game & Google Cloud Computing Pathway",
-    issuer: "Google DSC",
-    date: "January 2023",
-    type: "Cloud Computing",
-  },
-  {
-    name: "C/C++ Programming Course",
-    issuer: "N Infinity Engineering Academy",
-    date: "May 2023",
-    type: "Programming",
-  },
-]
+import Link from "next/link"
+import { Award, Calendar, GraduationCap, ArrowRight } from "lucide-react"
+import { EDUCATION, CERTIFICATIONS } from "@/lib/portfolio-data"
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen pixel-grid">
-      <Navigation />
-      <main className="py-20 px-4">
-        <div className="max-w-4xl mx-auto">
-          {/* Page Header */}
-          <div className="text-center mb-16">
-            <h1 className="font-pixel text-4xl text-vibrant-orange mb-4">ABOUT ME</h1>
-            <p className="font-mono text-lg text-dark-green max-w-2xl mx-auto">
-              Full-stack developer passionate about building scalable web applications with modern technologies and
-              clean architecture.
-            </p>
-          </div>
+    <main className="max-w-4xl mx-auto px-4 py-14 md:py-20">
+      {/* Page Header */}
+      <div className="text-center mb-14">
+        <h1 className="font-pixel text-2xl sm:text-3xl md:text-4xl text-vibrant-orange mb-4">
+          ABOUT ME
+        </h1>
+        <div className="w-24 h-1.5 bg-vibrant-orange border border-border mx-auto mb-5" />
+        <p className="font-mono text-base sm:text-lg text-ink-muted max-w-2xl mx-auto">
+          Full-stack engineer passionate about building scalable web applications with clean architecture and thoughtful UI.
+        </p>
+      </div>
 
-          {/* Personal Introduction */}
-          <section className="pixel-card mb-12">
-            <h2 className="font-pixel text-xl text-dark-green mb-6">MY JOURNEY</h2>
-            <div className="space-y-4 font-mono text-dark-green leading-relaxed">
-              <p>
-                I'm a final-year Computer Engineering student at Sinhgad College of Engineering, Pune, with a strong
-                academic record (8.6 CGPA) and a passion for full-stack development. My journey began with achieving
-                88.67% in HSC, which laid the foundation for my technical career.
-              </p>
-              <p>
-                Specializing in the MERN stack, I've gained hands-on experience through multiple internships at
-                companies like Ronin Labs, Webstack Academy, and Bluestock Fintech. These experiences have shaped my
-                expertise in building responsive UIs, optimized RESTful APIs, and integrating cutting-edge technologies
-                like AI/ML.
-              </p>
-              <p>
-                I'm particularly interested in creating solutions that bridge the gap between complex technical
-                requirements and user-friendly interfaces. My projects demonstrate this approach, from AI-powered news
-                detection systems to comprehensive production management platforms.
-              </p>
-            </div>
-          </section>
-
-          {/* Education Timeline */}
-          <section className="mb-12">
-            <h2 className="font-pixel text-xl text-dark-green mb-8 text-center">EDUCATION</h2>
-            <div className="space-y-6">
-              {education.map((edu, index) => (
-                <div key={index} className="pixel-card">
-                  <div className="flex items-start gap-4">
-                    <div className="text-3xl">{edu.icon}</div>
-                    <div className="flex-1">
-                      <h3 className="font-pixel text-lg text-vibrant-orange mb-2">{edu.degree}</h3>
-                      <p className="font-mono text-dark-green mb-1">{edu.institution}</p>
-                      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
-                        <span className="font-mono text-sm text-bright-blue flex items-center gap-1">
-                          <Calendar size={14} />
-                          {edu.duration}
-                        </span>
-                        <span className="bg-lime-green text-dark-green px-3 py-1 font-pixel text-xs border border-dark-green">
-                          {edu.grade}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* Certifications */}
-          <section className="mb-12">
-            <h2 className="font-pixel text-xl text-dark-green mb-8 text-center">CERTIFICATIONS</h2>
-            <div className="grid md:grid-cols-2 gap-6">
-              {certifications.map((cert, index) => (
-                <div key={index} className="pixel-card">
-                  <div className="flex items-start gap-3">
-                    <Award className="text-vibrant-orange mt-1" size={20} />
-                    <div>
-                      <h3 className="font-pixel text-sm text-dark-green mb-2 leading-relaxed">{cert.name}</h3>
-                      <p className="font-mono text-sm text-bright-blue mb-1">{cert.issuer}</p>
-                      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
-                        <span className="font-mono text-xs text-dark-green">{cert.date}</span>
-                        <span className="bg-gold text-dark-green px-2 py-1 font-pixel text-xs border border-dark-green">
-                          {cert.type}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* Professional Summary */}
-          <section className="pixel-card bg-vibrant-orange text-black">
-            <h2 className="font-pixel text-xl mb-6">WHAT I BRING TO THE TABLE</h2>
-            <div className="grid md:grid-cols-2 gap-6 font-mono">
-              <div>
-                <h3 className="font-pixel text-sm mb-3">Technical Expertise</h3>
-                <ul className="space-y-2 text-sm">
-                  <li>• MERN Stack Development</li>
-                  <li>• RESTful API Design</li>
-                  <li>• JWT Authentication</li>
-                  <li>• Responsive UI/UX</li>
-                  <li>• AI/ML Integration</li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="font-pixel text-sm mb-3">Soft Skills</h3>
-                <ul className="space-y-2 text-sm">
-                  <li>• Problem-solving mindset</li>
-                  <li>• Clean code architecture</li>
-                  <li>• Team collaboration</li>
-                  <li>• Continuous learning</li>
-                  <li>• Project management</li>
-                </ul>
-              </div>
-            </div>
-          </section>
+      {/* Personal Journey */}
+      <section className="pixel-card mb-12">
+        <h2 className="font-pixel text-lg sm:text-xl text-dark-green mb-5">
+          MY JOURNEY
+        </h2>
+        <div className="space-y-4 font-mono text-sm sm:text-base text-dark-green leading-relaxed">
+          <p>
+            I&apos;m a Computer Engineering graduate from Sinhgad College of Engineering, Pune (8.6 CGPA), focused on building reliable, high-performance full-stack applications.
+          </p>
+          <p>
+            Currently working as a Product Engineer at TCS (Java, Spring Boot, PostgreSQL), I previously completed internships at Symplichain Technologies, Ronin Labs, Webstack Academy, and Bluestock Fintech—building everything from multi-tenant SaaS platforms to MERN &amp; AI/ML applications.
+          </p>
+          <p>
+            I enjoy bridging complex backend engineering—like multi-tenant RBAC, async task queues, and AI/ML pipelines—with crisp, responsive user interfaces.
+          </p>
         </div>
-      </main>
-      <Footer /> {/* Added Footer component */}
-    </div>
+
+        <div className="mt-6 pt-5 border-t-2 border-border/20 flex flex-wrap gap-3">
+          <Link href="/experience" className="pixel-button-primary gap-2">
+            <span>View Experience</span>
+            <ArrowRight size={14} />
+          </Link>
+          <Link href="/projects" className="pixel-button gap-2">
+            <span>Explore Projects</span>
+          </Link>
+        </div>
+      </section>
+
+      {/* Education */}
+      <section className="mb-12">
+        <h2 className="font-pixel text-lg sm:text-xl text-dark-green mb-6 text-center">
+          EDUCATION
+        </h2>
+        <div className="space-y-5">
+          {EDUCATION.map((edu) => (
+            <div key={edu.degree} className="pixel-card pixel-card-interactive">
+              <div className="flex items-start gap-4">
+                <div className="w-11 h-11 bg-vibrant-orange text-white border-2 border-border shadow-[3px_3px_0px_var(--shadow-ink)] flex items-center justify-center shrink-0">
+                  <GraduationCap size={20} />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <h3 className="font-pixel text-sm sm:text-base text-vibrant-orange mb-1.5 leading-snug">
+                    {edu.degree}
+                  </h3>
+                  <p className="font-mono text-sm text-dark-green mb-3">
+                    {edu.institution}
+                  </p>
+                  <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
+                    <span className="font-mono text-xs sm:text-sm text-bright-blue flex items-center gap-1.5">
+                      <Calendar size={14} />
+                      {edu.duration}
+                    </span>
+                    <span className="bg-lime-green text-[#1e3a0f] px-3 py-1 font-pixel text-[10px] border border-border self-start sm:self-auto">
+                      {edu.grade}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Certifications */}
+      <section>
+        <h2 className="font-pixel text-lg sm:text-xl text-dark-green mb-6 text-center">
+          CERTIFICATIONS
+        </h2>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {CERTIFICATIONS.map((cert) => (
+            <div key={cert.title} className="pixel-card pixel-card-interactive p-5 flex flex-col">
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <Award size={18} className="text-vibrant-orange shrink-0" />
+                <span className="px-2 py-0.5 bg-gold text-[#1e3a0f] font-pixel text-[9px] border border-border">
+                  {cert.category}
+                </span>
+              </div>
+              <h3 className="font-pixel text-xs text-dark-green leading-relaxed mb-3 flex-1">
+                {cert.title}
+              </h3>
+              <div className="pt-2 border-t border-border/20 flex items-center justify-between font-mono text-xs text-ink-muted">
+                <span className="text-bright-blue font-semibold">{cert.issuer}</span>
+                <span>{cert.date}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </main>
   )
 }

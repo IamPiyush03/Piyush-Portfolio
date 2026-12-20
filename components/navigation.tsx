@@ -1,8 +1,11 @@
 "use client"
 
 import Link from "next/link"
-import { useState } from "react"
-import { Menu, X } from "lucide-react"
+import { usePathname } from "next/navigation"
+import { useTheme } from "next-themes"
+import { useState, useEffect } from "react"
+import { Menu, X, Sun, Moon, Terminal } from "lucide-react"
+import { PROFILE } from "@/lib/portfolio-data"
 
 const navItems = [
   { href: "/", label: "HOME" },
@@ -15,57 +18,113 @@ const navItems = [
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
+  const [mounted, setMounted] = useState(false)
+  const pathname = usePathname()
+  const { theme, setTheme } = useTheme()
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  const isActive = (href: string) => {
+    if (href === "/") return pathname === "/"
+    return pathname.startsWith(href)
+  }
 
   return (
-    <nav className="bg-white border-b-4 border-[#2d5016] sticky top-0 z-50 shadow-[0_4px_0px_0px_#2d5016]">
+    <header className="bg-surface border-b-4 border-border sticky top-0 z-50 shadow-[0_4px_0px_0px_var(--shadow-ink)]">
       <div className="max-w-6xl mx-auto px-4">
         <div className="flex justify-between items-center h-16">
-          {/* Logo */}
-          <Link href="/" className="font-pixel text-lg text-[#ff6b35] hover:text-[#4169e1] transition-colors">
-            PD.DEV
+          {/* Brand Logo */}
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 font-pixel text-sm sm:text-base text-vibrant-orange hover:text-bright-blue transition-colors"
+          >
+            <span className="p-1.5 bg-vibrant-orange text-white border-2 border-border shadow-[2px_2px_0px_var(--shadow-ink)]">
+              <Terminal size={14} />
+            </span>
+            <span>{PROFILE.shortName}</span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex space-x-1">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="font-pixel text-xs px-3 py-2 text-[#2d5016] hover:bg-[#ff6b35] hover:text-white transition-colors border-2 border-transparent hover:border-[#2d5016] shadow-[2px_2px_0px_0px_transparent] hover:shadow-[2px_2px_0px_0px_#2d5016]"
+          {/* Desktop Navigation + Theme Toggle */}
+          <div className="hidden md:flex items-center gap-1.5">
+            {navItems.map((item) => {
+              const active = isActive(item.href)
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`font-pixel text-[11px] px-3 py-2 border-2 transition-all ${
+                    active
+                      ? "bg-vibrant-orange text-white border-border shadow-[2px_2px_0px_var(--shadow-ink)]"
+                      : "text-dark-green border-transparent hover:bg-surface-alt hover:border-border hover:shadow-[2px_2px_0px_var(--shadow-ink)]"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              )
+            })}
+
+            {mounted && (
+              <button
+                type="button"
+                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                aria-label="Toggle color theme"
+                title={theme === "dark" ? "Switch to Light Mode" : "Switch to CRT Dark Mode"}
+                className="ml-2 p-2 bg-surface-alt text-dark-green border-2 border-border shadow-[2px_2px_0px_var(--shadow-ink)] hover:bg-gold hover:text-[#1e3a0f] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all cursor-pointer"
               >
-                {item.label}
-              </Link>
-            ))}
+                {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+              </button>
+            )}
           </div>
 
-          {/* Mobile menu button */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 text-[#2d5016] hover:bg-[#f5f5dc] border-2 border-[#2d5016] shadow-[2px_2px_0px_0px_#2d5016] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all"
-          >
-            {isOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
+          {/* Mobile Controls */}
+          <div className="flex md:hidden items-center gap-2">
+            {mounted && (
+              <button
+                type="button"
+                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                aria-label="Toggle color theme"
+                className="p-2 bg-surface-alt text-dark-green border-2 border-border shadow-[2px_2px_0px_var(--shadow-ink)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all"
+              >
+                {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setIsOpen(!isOpen)}
+              aria-label="Toggle navigation menu"
+              className="p-2 bg-surface text-dark-green border-2 border-border shadow-[2px_2px_0px_var(--shadow-ink)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all"
+            >
+              {isOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="md:hidden border-t-2 border-[#2d5016] bg-white">
-            <div className="py-2 space-y-1">
-              {navItems.map((item) => (
+          <nav className="md:hidden border-t-2 border-border bg-surface py-2 space-y-1">
+            {navItems.map((item) => {
+              const active = isActive(item.href)
+              return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="block font-pixel text-xs px-4 py-3 text-[#2d5016] hover:bg-[#ff6b35] hover:text-white transition-colors border-l-4 border-transparent hover:border-[#2d5016]"
                   onClick={() => setIsOpen(false)}
+                  className={`block font-pixel text-xs px-4 py-3 border-l-4 transition-colors ${
+                    active
+                      ? "bg-vibrant-orange text-white border-border"
+                      : "text-dark-green border-transparent hover:bg-surface-alt hover:border-vibrant-orange"
+                  }`}
                 >
                   {item.label}
                 </Link>
-              ))}
-            </div>
-          </div>
+              )
+            })}
+          </nav>
         )}
       </div>
-    </nav>
+    </header>
   )
 }
 
