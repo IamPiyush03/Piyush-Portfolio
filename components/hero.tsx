@@ -7,7 +7,6 @@ import { AVATAR_PLACEHOLDER } from "@/assets/images"
 import { PROFILE } from "@/lib/portfolio-data"
 import { Tilt3D } from "@/components/tilt-3d"
 import { LazyVoxelBackdrop } from "@/components/3d/dynamic-scenes"
-import { PixelJumperName } from "@/components/pixel-jumper-name"
 import { Download, Mail, Github, Linkedin, MapPin, ArrowRight, Code2 } from "lucide-react"
 
 export default function Hero() {
@@ -39,7 +38,11 @@ export default function Hero() {
             </div>
 
             <div className="space-y-3">
-              <PixelJumperName />
+              <h1 className="font-pixel text-3xl sm:text-4xl md:text-5xl text-vibrant-orange leading-[1.2] tracking-tight">
+                PIYUSH
+                <br />
+                DHONDGE
+              </h1>
               <p className="font-pixel text-sm sm:text-base text-dark-green pt-1">
                 {PROFILE.role}
               </p>

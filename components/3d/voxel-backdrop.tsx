@@ -1,6 +1,6 @@
 "use client"
 
-import { Suspense, useMemo, useRef } from "react"
+import { Suspense, useEffect, useMemo, useRef, useState } from "react"
 import { Canvas, useFrame } from "@react-three/fiber"
 import { Float, useGLTF } from "@react-three/drei"
 import { useTheme } from "next-themes"
@@ -11,27 +11,25 @@ import { NormalizedGLB } from "@/components/3d/glb-model"
 const HERO_MODELS = {
   crtMonitor: "/models/03_crt_monitor_beige.glb",
   homeComputer: "/models/21_home_computer_keyboard.glb",
-  handheldBrick: "/models/19_handheld_game_brick.glb",
 }
 
-function AmbientPixelParticles({ color }: { color: string }) {
+function AmbientPixelParticles({ color, count }: { color: string; count: number }) {
   const pointsRef = useRef<THREE.Points>(null)
 
   const positions = useMemo(() => {
-    const count = 36
     const arr = new Float32Array(count * 3)
     for (let i = 0; i < count; i++) {
       const side = i % 2 === 0 ? -1 : 1
-      arr[i * 3] = side * (3.2 + ((i * 17) % 40) / 10)
+      arr[i * 3] = side * (3.5 + ((i * 17) % 45) / 10)
       arr[i * 3 + 1] = ((i * 23) % 64) / 10 - 3.2
-      arr[i * 3 + 2] = -2.8 - ((i * 13) % 25) / 10
+      arr[i * 3 + 2] = -3.2 - ((i * 13) % 25) / 10
     }
     return arr
-  }, [])
+  }, [count])
 
   useFrame((_, delta) => {
     if (!pointsRef.current) return
-    pointsRef.current.rotation.y += delta * 0.02
+    pointsRef.current.rotation.y += delta * 0.018
   })
 
   return (
@@ -41,72 +39,80 @@ function AmbientPixelParticles({ color }: { color: string }) {
       </bufferGeometry>
       <pointsMaterial
         color={color}
-        size={0.08}
+        size={0.075}
         sizeAttenuation
         transparent
-        opacity={0.7}
+        opacity={0.65}
       />
     </points>
   )
 }
 
-function HeroRetroEnvironment() {
+function HeroRetroEnvironment({ isMobile }: { isMobile: boolean }) {
   const groupRef = useRef<THREE.Group>(null)
   const { resolvedTheme } = useTheme()
   const particleColor = resolvedTheme === "dark" ? "#7ce84b" : "#3b7ddd"
 
   useFrame((state) => {
     if (!groupRef.current) return
-    const targetX = state.pointer.x * 0.16
-    const targetY = state.pointer.y * 0.1
+    const factor = isMobile ? 0.06 : 0.14
+    const targetX = state.pointer.x * factor
+    const targetY = state.pointer.y * (factor * 0.65)
     groupRef.current.rotation.y += (targetX - groupRef.current.rotation.y) * 0.035
     groupRef.current.rotation.x += (-targetY - groupRef.current.rotation.x) * 0.035
   })
 
+  // Hide heavy props on small mobile viewports to preserve typography whitespace
+  if (isMobile) {
+    return (
+      <group ref={groupRef}>
+        <AmbientPixelParticles color={particleColor} count={18} />
+      </group>
+    )
+  }
+
   return (
     <group ref={groupRef}>
       <Suspense fallback={null}>
-        {/* Top-Left: Retro Handheld Game Brick */}
-        <Float speed={1.0} rotationIntensity={0.22} floatIntensity={0.4}>
-          <NormalizedGLB
-            url={HERO_MODELS.handheldBrick}
-            targetSize={1.35}
-            position={[-5.7, 2.15, -3.2]}
-            rotation={[0.2, 0.55, -0.12]}
-          />
-        </Float>
-
-        {/* Bottom-Left: Retro Home Computer + Keyboard */}
-        <Float speed={0.9} rotationIntensity={0.14} floatIntensity={0.32}>
-          <NormalizedGLB
-            url={HERO_MODELS.homeComputer}
-            targetSize={1.75}
-            position={[-5.8, -2.05, -2.9]}
-            rotation={[0.22, 0.65, 0]}
-          />
-        </Float>
-
-        {/* Top-Right: Beige CRT Monitor */}
-        <Float speed={0.95} rotationIntensity={0.16} floatIntensity={0.38}>
+        {/* Top-Center Open Pocket (between left heading & PLAYER_01.EXE): CRT Monitor */}
+        <Float speed={0.85} rotationIntensity={0.14} floatIntensity={0.28}>
           <NormalizedGLB
             url={HERO_MODELS.crtMonitor}
-            targetSize={1.65}
-            position={[5.8, 2.2, -3.2]}
-            rotation={[0.18, -0.6, 0]}
+            targetSize={1.2}
+            position={[0.5, 1.85, -3.0]}
+            rotation={[0.16, -0.48, 0]}
+          />
+        </Float>
+
+        {/* Bottom-Center Open Pocket (clear of CTA/Social links & PLAYER_01.EXE): Keyboard & Home Computer */}
+        <Float speed={0.8} rotationIntensity={0.12} floatIntensity={0.25}>
+          <NormalizedGLB
+            url={HERO_MODELS.homeComputer}
+            targetSize={1.3}
+            position={[0.45, -1.95, -2.8]}
+            rotation={[0.24, 0.42, 0]}
           />
         </Float>
       </Suspense>
 
-      <AmbientPixelParticles color={particleColor} />
+      <AmbientPixelParticles color={particleColor} count={28} />
     </group>
   )
 }
 
-useGLTF.preload(HERO_MODELS.handheldBrick)
 useGLTF.preload(HERO_MODELS.homeComputer)
 useGLTF.preload(HERO_MODELS.crtMonitor)
 
 export default function VoxelBackdrop() {
+  const [isMobile, setIsMobile] = useState(false)
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 1024)
+    check()
+    window.addEventListener("resize", check)
+    return () => window.removeEventListener("resize", check)
+  }, [])
+
   return (
     <WebGLGuard fallback={null}>
       <div
@@ -119,9 +125,9 @@ export default function VoxelBackdrop() {
           gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
         >
           <ambientLight intensity={1.1} />
-          <directionalLight position={[5, 7, 5]} intensity={1.3} />
+          <directionalLight position={[5, 7, 5]} intensity={1.25} />
           <directionalLight position={[-5, -3, -4]} intensity={0.45} />
-          <HeroRetroEnvironment />
+          <HeroRetroEnvironment isMobile={isMobile} />
         </Canvas>
       </div>
     </WebGLGuard>
